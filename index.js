@@ -61,7 +61,7 @@ app.get('/lpt/plug3', (req, res) => {
 app.get('/lpt/plug4', (req, res) => {
     plug4=plug4=="0"?"1":"0";
     client.publish("/lpt/plug4", plug4);
-    res.json(plug5);
+    res.json(plug4);
 });
 app.get('/lpt/plug5', (req, res) => {
     plug5=plug5=="0"?"1":"0";
@@ -72,6 +72,11 @@ app.get('/lpt/sensor', (req, res) => {
     //res.json(sensor);
     console.log(sensor);
     res.json({"test":sensor});
+});
+app.get('/lpt/status', (req, res) => {
+    //res.json(sensor);
+    console.log(sensor);
+    res.json({"plug1":plug1,"plug2":plug2,"plug3":plug3,"plug4":plug4,"plug5":plug5});
 });
 app.listen(3000, () => {
   console.log(`Server is running on port 3000`);
